@@ -1,9 +1,13 @@
-# Restart the poller after editing: docker compose restart poller
+# The services to watch. Replace the targets below with your own.
+# After editing, run: docker compose restart poller
+#
+# A service running on this same computer must use host.docker.internal
+# instead of localhost, for example http://host.docker.internal:8080/health
 poller:
-  interval: 5m       # 30s is handy for testing
-  timeout: 10s
+  interval: 5m       # how often to check; 30s is handy for a first test
+  timeout: 10s       # must be shorter than the interval
   targets:
-    - name: chatbot-ui
+    - name: chatbot-ui          # any unique name; shown on the dashboard
       url: http://host.docker.internal:3000/
     - name: chatbot-api
       url: http://host.docker.internal:8000/api/readyz

@@ -1,0 +1,8 @@
+# Loads the dashboards in grafana/dashboards automatically when Grafana starts.
+apiVersion: 1
+providers:
+  - name: uptime
+    type: file
+    allowUiUpdates: true
+    options:
+      path: /otel-lgtm/uptime-dashboards
