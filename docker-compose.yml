@@ -1,0 +1,26 @@
+name: grafana-collector
+
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.44.0
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      # Default is 15d; the dashboards offer up to 1 year.
+      PROMETHEUS_EXTRA_ARGS: "--storage.tsdb.retention.time=366d"
+    volumes:
+      - lgtm-data:/data
+    restart: unless-stopped
+
+  poller:
+    build: .
+    volumes:
+      - ./config:/config:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - lgtm
+    restart: unless-stopped
+
+volumes:
+  lgtm-data:

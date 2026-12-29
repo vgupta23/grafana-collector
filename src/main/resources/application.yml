@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: uptime-poller
+  threads:
+    virtual:
+      enabled: true
+  main:
+    keep-alive: true
+management:
+  otlp:
+    metrics:
+      export:
+        url: http://lgtm:4318/v1/metrics
+        step: 15s
+  tracing:
+    export:
+      enabled: false

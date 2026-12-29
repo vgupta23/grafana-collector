@@ -1,0 +1,7 @@
+target/
+.DS_Store
+.superpowers/
+.idea/
+*.iml
+.env
+secrets/

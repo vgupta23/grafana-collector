@@ -1,0 +1,9 @@
+# Restart the poller after editing: docker compose restart poller
+poller:
+  interval: 5m       # 30s is handy for testing
+  timeout: 10s
+  targets:
+    - name: chatbot-ui
+      url: http://host.docker.internal:3000/
+    - name: chatbot-api
+      url: http://host.docker.internal:8000/api/readyz
